@@ -295,6 +295,40 @@ def register():
     return redirect(url_for("home"))
 
 
+## @brief Shows and updates the signed-in customer's profile.
+#  @return The profile form or a redirect to the saved profile.
+@app.route("/profile", methods=["GET", "POST"])
+def edit_profile():
+    blocked = need("customer")
+    if blocked:
+        return blocked
+
+    if request.method == "GET":
+        return render_template("profile.html", error=None, saved=request.args.get("saved") == "1", form=dict(g.user))
+
+    name = (request.form.get("name") or "").strip()
+    email = (request.form.get("email") or "").strip().lower()
+    phone = (request.form.get("phone") or "").strip()
+    form = {"name": name, "email": email, "phone": phone}
+
+    if not all((name, email, phone)):
+        return render_template("profile.html", error="Fill out every field.", saved=False, form=form)
+    if "@" not in email or "." not in email.split("@")[-1]:
+        return render_template("profile.html", error="That email does not look right.", saved=False, form=form)
+    if any(len(v) > max_length for v, max_length in ((name, 100), (email, 254), (phone, 30))):
+        return render_template("profile.html", error="One or more fields are too long.", saved=False, form=form)
+
+    try:
+        get_db().execute(
+            "update users set name = ?, email = ?, phone = ? where id = ? and role = 'customer'",
+            (name, email, phone, g.user["id"]),
+        )
+    except sqlite3.IntegrityError:
+        return render_template("profile.html", error="That email is already registered.", saved=False, form=form)
+
+    return redirect(url_for("edit_profile", saved="1"))
+
+
 ## @brief Signs the current user out.
 @app.get("/logout")
 def logout():

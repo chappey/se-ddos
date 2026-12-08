@@ -48,3 +48,18 @@ form.inline {
     color: #444;
     font-size: 14px;
 }
+
+/* Header profile settings menu */
+.account-actions { display: flex; align-items: center; gap: 14px; }
+.settings-menu { position: relative; }
+.settings-menu summary { list-style: none; cursor: pointer; font-size: 23px; padding: 2px 8px; border: 1px solid #bbb; border-radius: 6px; }
+.settings-menu summary::-webkit-details-marker { display: none; }
+.settings-menu summary:hover, .settings-menu[open] summary { background: #eee; }
+.settings-dropdown { position: absolute; z-index: 10; right: 0; top: calc(100% + 4px); min-width: 135px; background: white; border: 1px solid #bbb; border-radius: 6px; box-shadow: 0 3px 12px #0002; }
+.settings-dropdown a { display: block; padding: 12px; text-decoration: none; color: #222; }
+.settings-dropdown a:hover { background: #eee; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.profile-form { max-width: 420px; }
+.profile-form input { display: block; box-sizing: border-box; width: 100%; padding: 8px; margin: 4px 0 12px; }
+.profile-form button { margin-right: 12px; }
+.success { color: #126b35; }

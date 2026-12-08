@@ -11,7 +11,18 @@
     <header>
         <b>DroneDash CLE</b>
         {% if g.user %}
-        <span>{{ g.user.name }} <a href="{{ url_for('logout') }}">Log out</a></span>
+        <div class="account-actions">
+            <span>{{ g.user.name }}</span>
+            {% if g.user.role == 'customer' %}
+            <details class="settings-menu">
+                <summary aria-label="Settings" title="Settings">&#9881; <span class="sr-only">Settings</span></summary>
+                <div class="settings-dropdown">
+                    <a href="{{ url_for('edit_profile') }}">Edit Profile</a>
+                </div>
+            </details>
+            {% endif %}
+            <a href="{{ url_for('logout') }}">Log out</a>
+        </div>
         {% endif %}
     </header>
     {% block main %}{% endblock %}
