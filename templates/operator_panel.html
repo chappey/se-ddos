@@ -1,25 +1,32 @@
 <div id="panel">
+    <section class="panel-section">
     <h1>Orders</h1>
-    {% if error %}<p class="err">{{ error }}</p>{% endif %}
+    {% if error %}<p class="err" role="alert">{{ error }}</p>{% endif %}
     <p class="counts">
-        {% for s in statuses %}{{ s }}: {{ counts[s] }}{% if not loop.last %} | {% endif %}{% endfor %}
+        {% for s in statuses %}<span class="count-chip">{{ s }} <strong>{{ counts[s] }}</strong></span>{% endfor %}
     </p>
 
-    <form method="get" action="/" hx-get="/" hx-target="#panel" hx-swap="outerHTML" hx-push-url="true">
-        <input name="q" value="{{ q }}" placeholder="Name, id, or address">
-        <select name="status">
-            <option value="">Any status</option>
-            {% for s in statuses %}
-            <option value="{{ s }}" {% if status_filter == s %}selected{% endif %}>{{ s }}</option>
-            {% endfor %}
-        </select>
+    <form class="toolbar" method="get" action="/" hx-get="/" hx-target="#panel" hx-swap="outerHTML" hx-push-url="true">
+        <label>Search
+            <input name="q" value="{{ q }}" placeholder="Name, ID, or address">
+        </label>
+        <label>Status
+            <select name="status">
+                <option value="">Any status</option>
+                {% for s in statuses %}
+                <option value="{{ s }}" {% if status_filter == s %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+            </select>
+        </label>
         <button>Search</button>
     </form>
 
     {% if not orders %}
-    <p>No orders match.</p>
+    <p class="hint">No orders match the current search.</p>
     {% else %}
+    <div class="table-wrap">
     <table>
+        <thead>
         <tr>
             <th>ID</th>
             <th>Customer</th>
@@ -30,6 +37,8 @@
             <th>Status</th>
             <th></th>
         </tr>
+        </thead>
+        <tbody>
         {% for o in orders %}
         <tr>
             <td>{{ o.id }}</td>
@@ -39,12 +48,13 @@
             <td>{{ o.package }}</td>
             <td>{{ o.window_start }} to {{ o.window_end }}</td>
             <td>
-                {{ o.status }}
-                {% if o.drone_name %}<br>{{ o.drone_name }}{% endif %}
-                {% if o.departed_at %}<br>Left {{ o.departed_at }}{% endif %}
-                {% if o.completed_at %}<br>Done {{ o.completed_at }}{% endif %}
+                <span class="status status-{{ o.status|lower|replace(' ', '-') }}">{{ o.status }}</span>
+                {% if o.drone_name %}<br><span class="hint">{{ o.drone_name }}</span>{% endif %}
+                {% if o.departed_at %}<br><span class="hint">Left {{ o.departed_at }}</span>{% endif %}
+                {% if o.completed_at %}<br><span class="hint">Done {{ o.completed_at }}</span>{% endif %}
             </td>
-            <td>
+            <td class="table-actions">
+                <div class="action-stack">
                 {% if o.status == 'Pending' %}
                 <form class="inline" method="post" action="/orders/{{ o.id }}/assign" hx-post="/orders/{{ o.id }}/assign" hx-target="#panel" hx-swap="outerHTML">
                     <input type="hidden" name="q" value="{{ q }}">
@@ -81,25 +91,34 @@
                     <button>Cancel</button>
                 </form>
                 {% endif %}
+                </div>
             </td>
         </tr>
         {% endfor %}
+        </tbody>
     </table>
+    </div>
     {% endif %}
+    </section>
 
+    <section class="panel-section">
     <h2>Drones</h2>
-    <form method="post" action="/drones" hx-post="/drones" hx-target="#panel" hx-swap="outerHTML">
-        <input name="name" placeholder="Name">
-        <input name="station" placeholder="Station">
+    <form class="add-drone-form" method="post" action="/drones" hx-post="/drones" hx-target="#panel" hx-swap="outerHTML">
+        <label>Drone name <input name="name" placeholder="Name" required></label>
+        <label>Station <input name="station" placeholder="Station" required></label>
         <button>Add drone</button>
     </form>
+    <div class="table-wrap">
     <table>
+        <thead>
         <tr>
             <th>ID</th>
             <th>Name</th>
             <th>Station</th>
             <th>Status</th>
         </tr>
+        </thead>
+        <tbody>
         {% for d in drones %}
         <tr>
             <td>{{ d.id }}</td>
@@ -119,5 +138,8 @@
             </td>
         </tr>
         {% endfor %}
+        </tbody>
     </table>
+    </div>
+    </section>
 </div>

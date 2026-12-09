@@ -8,8 +8,8 @@
     <script src="https://unpkg.com/htmx.org@2.0.4"></script>
 </head>
 <body>
-    <header>
-        <b>DroneDash CLE</b>
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('home') if g.user else url_for('login') }}">DroneDash CLE</a>
         {% if g.user %}
         <div class="account-actions">
             <span>{{ g.user.name }}</span>
@@ -25,6 +25,8 @@
         </div>
         {% endif %}
     </header>
-    {% block main %}{% endblock %}
+    <main class="main-content">
+        {% block main %}{% endblock %}
+    </main>
 </body>
 </html>
