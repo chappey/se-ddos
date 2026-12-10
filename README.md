@@ -4,7 +4,7 @@ Autonomous drone delivery order desk and fleet manager for the greater Cleveland
 
 ---
 
-## ⚡ Quick Start: Choose the ONE option that fits your setup
+## Quick Start: Choose the ONE option that fits your setup
 
 You do **NOT** need to do all of these! Pick whichever method is easiest for you:
 
