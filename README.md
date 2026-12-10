@@ -4,14 +4,11 @@ Autonomous drone delivery order desk and fleet manager for the greater Cleveland
 
 ---
 
-## Quick Start: Choose the ONE option that fits your setup
+## Choose one of the options to run the code
 
-You do **NOT** need to do all of these! Pick whichever method is easiest for you:
-
-* **[Option 1 (Recommended)](#option-1-easiest--fastest-using-uv--recommended)**: If you use `uv` (zero configuration).
+* **[Option 1](#option-1-easiest--fastest-using-uv--recommended)**: If you use `uv` (zero configuration).
 * **[Option 2](#option-2-standard-python--pip)**: Standard Python without a virtual environment.
-* **[Option 3](#option-3-using-a-virtual-environment-venv)**: If you prefer using a virtual environment (`.venv`).
-* **[Option 4](#option-4-github-codespaces)**: If you are running inside a GitHub Codespace in your web browser.
+* **[Option 3](#option-4-github-codespaces)**: If you are running inside a GitHub Codespace in your web browser.
 
 ---
 
@@ -51,46 +48,7 @@ If you already have Python 3.10+ installed and want to run directly:
 
 ---
 
-### Option 3: Using a Virtual Environment (`.venv`)
-
-A virtual environment keeps packages isolated from your machine's global Python.
-
-#### Step 1: Create the `.venv` folder (Only do this ONCE)
-* **Linux / macOS / Kent State `wasp` server**:
-  ```bash
-  python3 -m venv .venv
-  ```
-* **Windows (Command Prompt / PowerShell)**:
-  ```cmd
-  python -m venv .venv
-  ```
-
-#### Step 2: Install and Run
-
-> **IMPORTANT**: Windows and Linux/Mac use **different folder names** inside `.venv`!
-> * Linux and macOS use `.venv/bin/`
-> * Windows uses `.venv\Scripts\`
-> If you run `.venv/Scripts/python` on Linux, bash will report: `No such file or directory`.
-
-* **On Linux / macOS / `wasp`**:
-  ```bash
-  source .venv/bin/activate
-  pip install -r requirements.txt
-  python app.py
-  ```
-  *(Or without activating: `.venv/bin/pip install -r requirements.txt` then `.venv/bin/python app.py`)*
-
-* **On Windows (PowerShell or Command Prompt)**:
-  ```cmd
-  .venv\Scripts\activate
-  pip install -r requirements.txt
-  python app.py
-  ```
-  *(Or without activating: `.venv\Scripts\pip install -r requirements.txt` then `.venv\Scripts\python app.py`)*
-
----
-
-### Option 4: GitHub Codespaces
+### Option 3: GitHub Codespaces
 
 If you are using a browser-based GitHub Codespace:
 
