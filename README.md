@@ -135,20 +135,3 @@ Run the test suite anytime to verify that database persistence, order scheduling
   ```bash
   python -m unittest test_orders.py
   ```
-
----
-
-## Frequently Asked Questions (Troubleshooting)
-
-#### Q: Why did I get `bash: .venv/Scripts/python: No such file or directory`?
-> **Answer**: You are on Linux (e.g. the Kent State `wasp` server) or macOS! Windows uses `.venv/Scripts/`, but Linux/Mac uses `.venv/bin/`.
-> To fix: Use `.venv/bin/python app.py`, or simply follow **Option 1 (`uv run app.py`)** or **Option 2 (`python app.py`)**.
-
-#### Q: What is `requirements.txt`?
-> **Answer**: It is a plain text file listing the external libraries our project requires (specifically `flask`). Running `pip install -r requirements.txt` instructs Python to fetch and install Flask from the official Python Package Index.
-
-#### Q: What is `pip`?
-> **Answer**: `pip` is the package manager built into Python. If your terminal says `pip: command not found`, use `python3 -m pip install -r requirements.txt` (Linux/Mac) or `python -m pip install -r requirements.txt` (Windows).
-
-#### Q: What is `uv`?
-> **Answer**: `uv` is a modern, ultra-fast Python package and environment manager. If you use `uv`, you never have to worry about creating venvs or remembering OS paths—running `uv run app.py` handles everything seamlessly in one command.
