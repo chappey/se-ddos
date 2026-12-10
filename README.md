@@ -1,4 +1,4 @@
-# DroneDash CLE 🚀
+# DroneDash CLE 
 
 Autonomous drone delivery order desk and fleet manager for the greater Cleveland metropolitan area.
 
@@ -15,7 +15,7 @@ You do **NOT** need to do all of these! Pick whichever method is easiest for you
 
 ---
 
-### Option 1: Easiest & Fastest (Using `uv`) — Recommended!
+### Option 1: Easiest & Fastest (Using `uv`)
 
 If you have [`uv`](https://docs.astral.sh/uv/) installed:
 
@@ -67,7 +67,7 @@ A virtual environment keeps packages isolated from your machine's global Python.
 
 #### Step 2: Install and Run
 
-> ⚠️ **IMPORTANT**: Windows and Linux/Mac use **different folder names** inside `.venv`!
+> **IMPORTANT**: Windows and Linux/Mac use **different folder names** inside `.venv`!
 > * Linux and macOS use `.venv/bin/`
 > * Windows uses `.venv\Scripts\`
 > If you run `.venv/Scripts/python` on Linux, bash will report: `No such file or directory`.
@@ -104,7 +104,7 @@ If you are using a browser-based GitHub Codespace:
 
 ---
 
-## 🔑 Accounts & Testing the App
+## Accounts & Testing the App
 
 Once `python app.py` is running, open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your browser.
 
@@ -123,7 +123,7 @@ Once `python app.py` is running, open [http://127.0.0.1:5000](http://127.0.0.1:5
 
 ---
 
-## 🧪 Running Automated Tests
+## Running Automated Tests
 
 Run the test suite anytime to verify that database persistence, order scheduling, validation, and role permissions work:
 
@@ -138,7 +138,7 @@ Run the test suite anytime to verify that database persistence, order scheduling
 
 ---
 
-## ❓ Frequently Asked Questions (Troubleshooting)
+## Frequently Asked Questions (Troubleshooting)
 
 #### Q: Why did I get `bash: .venv/Scripts/python: No such file or directory`?
 > **Answer**: You are on Linux (e.g. the Kent State `wasp` server) or macOS! Windows uses `.venv/Scripts/`, but Linux/Mac uses `.venv/bin/`.
